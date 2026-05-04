@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavish Plus Marketing — FMCG Distribution India</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #111118;
+            --surface-light: #1a1a25;
+            --accent: #d4a853;
+            --accent-light: #e8c574;
+            --accent-glow: rgba(212, 168, 83, 0.15);
+            --text-primary: #f0ece4;
+            --text-muted: #7a7590;
+            --border: #1e1e2e;
+            --green: #34d399;
+            --blue: #60a5fa;
+            --rose: #fb7185;
+            --violet: #a78bfa;
+            --cyan: #22d3ee;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-mark {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--bg);
+        }
+
+        .logo em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 5rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -15%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.06) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            background: var(--accent-glow);
+            border: 1px solid rgba(212, 168, 83, 0.2);
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.2s;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.4s;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+            position: relative;
+        }
+
+        .hero h1 em::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            opacity: 0.5;
+            border-radius: 2px;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.6s;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.8s;
+        }
+
+        .btn {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            letter-spacing: 0.14em;
+            box-shadow: 0 0 40px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 1s;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(212, 168, 83, 0.3);
+            transform: translateX(4px);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 3px;
+        }
+
+        .stat-card:nth-child(1)::before { background: var(--accent); }
+        .stat-card:nth-child(2)::before { background: var(--green); }
+        .stat-card:nth-child(3)::before { background: var(--blue); }
+
+        .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .stat-card:nth-child(1) .stat-number { color: var(--accent); }
+        .stat-card:nth-child(2) .stat-number { color: var(--green); }
+        .stat-card:nth-child(3) .stat-number { color: var(--blue); }
+
+        .stat-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        /* SECTION TITLES */
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-tag::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        /* STRATEGIES */
+        .strategies {
+            padding: 6rem 0;
+        }
+
+        .strategies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .strategy-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .strategy-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .strategy-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .strategy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .strategy-card:hover::before { opacity: 1; }
+
+        .strategy-card:nth-child(1)::before { background: var(--accent); }
+        .strategy-card:nth-child(2)::before { background: var(--green); }
+        .strategy-card:nth-child(3)::before { background: var(--blue); }
+        .strategy-card:nth-child(4)::before { background: var(--rose); }
+        .strategy-card:nth-child(5)::before { background: var(--violet); }
+        .strategy-card:nth-child(6)::before { background: var(--cyan); }
+
+        .strategy-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .strategy-card:nth-child(1) .strategy-icon { background: rgba(212, 168, 83, 0.1); color: var(--accent); }
+        .strategy-card:nth-child(2) .strategy-icon { background: rgba(52, 211, 153, 0.1); color: var(--green); }
+        .strategy-card:nth-child(3) .strategy-icon { background: rgba(96, 165, 250, 0.1); color: var(--blue); }
+        .strategy-card:nth-child(4) .strategy-icon { background: rgba(251, 113, 133, 0.1); color: var(--rose); }
+        .strategy-card:nth-child(5) .strategy-icon { background: rgba(167, 139, 250, 0.1); color: var(--violet); }
+        .strategy-card:nth-child(6) .strategy-icon { background: rgba(34, 211, 238, 0.1); color: var(--cyan); }
+
+        .strategy-number {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.63rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .strategy-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        .strategy-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+
+        .strategy-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .strategy-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.3rem 0.7rem;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .strategy-card:hover .strategy-tag {
+            border-color: rgba(212, 168, 83, 0.3);
+            color: var(--text-primary);
+        }
+
+        /* PLATFORMS TABLE */
+        .platforms {
+            padding: 6rem 0;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .platform-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .platform-table thead th {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.63rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .platform-table tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .platform-table tbody tr.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .platform-table tbody tr:hover {
+            background: rgba(212, 168, 83, 0.03);
+        }
+
+        .platform-table td {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.88rem;
+        }
+
+        .platform-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .platform-type {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .type-b2b { background: rgba(212, 168, 83, 0.1); color: var(--accent); }
+        .type-trade { background: rgba(52, 211, 153, 0.1); color: var(--green); }
+        .type-direct { background: rgba(96, 165, 250, 0.1); color: var(--blue); }
+        .type-exhibition { background: rgba(251, 113, 133, 0.1); color: var(--rose); }
+        .type-data { background: rgba(167, 139, 250, 0.1); color: var(--violet); }
+        .type-quick { background: rgba(34, 211, 238, 0.1); color: var(--cyan); }
+
+        .platform-link {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .platform-link:hover {
+            text-decoration: underline;
+            letter-spacing: 0.02em;
+        }
+
+        /* PRODUCTS */
+        .products {
+            padding: 6rem 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .product-chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .product-chip.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .product-chip:hover {
+            border-color: var(--accent);
+            background: var(--surface-light);
+            transform: scale(1.03);
+        }
+
+        .product-chip .emoji {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .product-chip span {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        /* TIMELINE */
+        .timeline-section {
+            padding: 6rem 0;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--border));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            background: var(--bg);
+        }
+
+        .timeline-step {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.63rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            max-width: 600px;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 8rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .cta .logo-big {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .cta h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+        }
+
+        .cta .btn { position: relative; }
+
+        /* FOOTER */
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer .logo-footer {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        footer .logo-footer em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        footer p {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .strategies-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 1.25rem; }
+            .nav-links { display: none; }
+            .strategies-grid { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-actions { flex-direction: column; }
+            .platform-table { font-size: 0.78rem; }
+            .platform-table td, .platform-table th { padding: 0.75rem 1rem; }
+            .footer-inner { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-mark">L+</div>
+                Lavish <em>Plus</em> Marketing
+            </a>
+            <ul class="nav-links">
+                <li><a href="#strategies">Strategies</a></li>
+                <li><a href="#platforms">Platforms</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+                <li><a href="#start">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-badge">Lavish Plus Marketing — FMCG Distribution</div>
+                    <h1>Find <em>Wholesale Buyers</em> for Your Daily-Use Products</h1>
+                    <p class="hero-desc">A complete playbook for Lavish Plus Marketing — floor cleaner, hand wash, and FMCG brands to connect with marts, general stores, and distributors across India.</p>
+                    <div class="hero-actions">
+                        <a href="#strategies" class="btn btn-primary">Explore Strategies</a>
+                        <a href="#roadmap" class="btn btn-outline">View Roadmap</a>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Proven strategies to find buyers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Platforms & directories listed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Product categories covered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STRATEGIES -->
+    <section class="strategies" id="strategies">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Strategies</div>
+                <h2 class="section-title">Six Ways to Reach<br>Wholesale Buyers</h2>
+            </div>
+            <div class="strategies-grid">
+                <div class="strategy-card">
+                    <div class="strategy-icon">🌐</div>
+                    <div class="strategy-number">Strategy 01</div>
+                    <h3>B2B Distributor Platforms</h3>
+                    <p>Register on GetDistributors.com, IndiaMart, TradeIndia, and ExportersIndia. These platforms actively connect FMCG brands with verified distributors. Investment range typically ₹1–2 Lac.</p>
+                    <div class="strategy-tags">
+                        <span class="strategy-tag">GetDistributors</span>
+                        <span class="strategy-tag">IndiaMart</span>
+                        <span class="strategy-tag">TradeIndia</span>
+                    </div>
+                </div>
+                <div class="strategy-card">
+                    <div class="strategy-icon">💼</div>
+                    <div class="strategy-number">Strategy 02</div>
+                    <h3>LinkedIn Prospecting</h3>
+                    <p>Search for Purchase Managers, Category Heads, and Procurement leads at D-Mart, Big Bazaar, Reliance Retail, and Spencer's. Use Sales Navigator for advanced filtering.</p>
+                    <div class="strategy-tags">
+                        <span class="strategy-tag">Sales Navigator</span>
+                        <span class="strategy-tag">Direct Outreach</span>
+                        <span class="strategy-tag">FMCG Groups</span>
+                    </div>
+                </div>
+                <div class="strategy-card">
+                    <div class="strategy-icon">🎪</div>
+                    <div class="strategy-number">Strategy 03</div>
+                    <h3>Trade Exhibitions</h3>
+                    <p>Attend India Food Forum, Franchise India, AAHAR, and CPhI expos. Collect business cards, build relationships, and pitch directly to wholesale decision-makers.</p>
+                    <div class="strategy-tags">
+                        <span class="strategy-tag">AAHAR</span>
+                        <span class="strategy-tag">Franchise India</span>
+                        <span class="strategy-tag">Networking</span>
+                    </div>
+                </div>
+                <div class="strategy-card">
+                    <div class="strategy-icon">🏪</div>
+                    <div class="strategy-number">Strategy 04</div>
+                    <h3>Retail Chain Portals</h3>
+                    <p>Apply directly through vendor registration pages on D-Mart, Reliance Retail, Spencer's, Vishal Mega Mart, and JioMart. Requires GST, product catalog, and company details.</p>
+                    <div class="strategy-tags">
+                        <span class="strategy-tag">D-Mart</span>
+                        <span class="strategy-tag">Reliance</span>
+                        <span class="strategy-tag">JioMart</span>
+                    </div>
+                </div>
+                <div class="strategy-card">
+                    <div class="strategy-icon">📊</div>
+                    <div class="strategy-number">Strategy 05</div>
+                    <h3>Industry Databases</h3>
+                    <p>Use Tofler, Zauba Corp, and MCA data to find registered wholesale and distribution companies. State-level FMCG distributor associations maintain member directories with emails.</p>
+                    <div class="strategy-tags">
+                        <span class="strategy-tag">Tofler</span>
+                        <span class="strategy-tag">Zauba Corp</span>
+                        <span class="strategy-tag">MCA Data</span>
+                    </div>
+                </div>
+                <div class="strategy-card">
+                    <div class="strategy-icon">⚡</div>
+                    <div class="strategy-number">Strategy 06</div>
+                    <h3>Quick Commerce Onboarding</h3>
+                    <p>Register as a supplier on Blinkit, Zepto, Swiggy Instamart, Flipkart Wholesale, and Amazon Business. Quick commerce is growing rapidly among urban consumers.</p>
+                    <div class="strategy-tags">
+                        <span class="strategy-tag">Blinkit</span>
+                        <span class="strategy-tag">Zepto</span>
+                        <span class="strategy-tag">Amazon B2B</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLATFORMS TABLE -->
+    <section class="platforms" id="platforms">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Directory</div>
+                <h2 class="section-title">Key Platforms &<br>Contact Sources</h2>
+            </div>
+            <table class="platform-table">
+                <thead>
+                    <tr>
+                        <th>Platform</th>
+                        <th>Type</th>
+                        <th>What You Get</th>
+                        <th>Link</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="platform-name">GetDistributors.com</span></td>
+                        <td><span class="platform-type type-b2b">B2B</span></td>
+                        <td>Distributor inquiries, brand listing with investment details</td>
+                        <td><a href="#" class="platform-link">Visit →</a></td>
+                    </tr>
+                    <tr>
+                        <td><span class="platform-name">IndiaMart</span></td>
+                        <td><span class="platform-type type-trade">Trade</span></td>
+                        <td>Verified wholesaler listings with emails and phone numbers</td>
+                        <td><a href="#" class="platform-link">Visit →</a></td>
+                    </tr>
+                    <tr>
+                        <td><span class="platform-name">TradeIndia</span></td>
+                        <td><span class="platform-type type-trade">Trade</span></td>
+                        <td>Buyer leads, RFQ notifications, distributor contacts</td>
+                        <td><a href="#" class="platform-link">Visit →</a></td>
+                    </tr>
+                    <tr>
+                        <td><span class="platform-name">LOTS Wholesale Solutions</span></td>
+                        <td><span class="platform-type type-b2b">B2B</span></td>
+                        <td>Cash-and-carry wholesale network across Delhi NCR</td>
+                        <td><a href="#" class="platform-link">Visit →</a></td>
+                    </tr>
+                    <tr>
+                        <td><span class="platform-name">Upstock</span></td>
+                        <td><span class="platform-type type-b2b">B2B</span></td>
+                        <td>30,000+ cafes, restaurants, groceries & supermarkets</td>
+                        <td><a href="#" class="platform-link">Visit →</a></td>
+                    </tr>
+                    <tr>
+                        <td><span class="platform-name">Tofler / Zauba Corp</span></td>
+                        <td><span class="platform-type type-data">Data</span></td>
+                        <td>Registered company data, director contacts, financials</td>
+                        <td><a href="#" class="platform-link">Visit →</a></td>
+                    </tr>
+                    <tr>
+                        <td><span class="platform-name">Blinkit / Zepto / Swiggy</span></td>
+                        <td><span class="platform-type type-quick">Quick Comm.</span></td>
+                        <td>Vendor onboarding, urban consumer reach, instant delivery</td>
+                        <td><a href="#" class="platform-link">Visit →</a></td>
+                    </tr>
+                    <tr>
+                        <td><span class="platform-name">Flipkart Wholesale</span></td>
+                        <td><span class="platform-type type-b2b">B2B</span></td>
+                        <td>B2B marketplace connecting brands with retailers</td>
+                        <td><a href="#" class="platform-link">Visit →</a></td>
+                    </tr>
+                    <tr>
+                        <td><span class="platform-name">Amazon Business</span></td>
+                        <td><span class="platform-type type-b2b">B2B</span></td>
+                        <td>Bulk buyer network, GST invoicing, business pricing</td>
+                        <td><a href="#" class="platform-link">Visit →</a></td>
+                    </tr>
+                    <tr>
+                        <td><span class="platform-name">AAHAR / Franchise India</span></td>
+                        <td><span class="platform-type type-exhibition">Exhibition</span></td>
+                        <td>In-person networking, direct buyer meetings, brand exposure</td>
+                        <td><a href="#" class="platform-link">Visit →</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Product Categories</div>
+                <h2 class="section-title">Lavish Plus Marketing<br>Product Range</h2>
+            </div>
+            <div class="products-grid">
+                <div class="product-chip">
+                    <span class="emoji">🧴</span>
+                    <span>Hand Wash</span>
+                </div>
+                <div class="product-chip">
+                    <span class="emoji">🧹</span>
+                    <span>Floor Cleaner</span>
+                </div>
+                <div class="product-chip">
+                    <span class="emoji">🪟</span>
+                    <span>Glass Cleaner</span>
+                </div>
+                <div class="product-chip">
+                    <span class="emoji">🚽</span>
+                    <span>Toilet Cleaner</span>
+                </div>
+                <div class="product-chip">
+                    <span class="emoji">🍽️</span>
+                    <span>Dishwash Liquid</span>
+                </div>
+                <div class="product-chip">
+                    <span class="emoji">🫧</span>
+                    <span>White Phenyl</span>
+                </div>
+                <div class="product-chip">
+                    <span class="emoji">⬛</span>
+                    <span>Black Phenyl</span>
+                </div>
+                <div class="product-chip">
+                    <span class="emoji">✨</span>
+                    <span>Surface Disinfectant</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="timeline-section" id="roadmap">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Roadmap</div>
+                <h2 class="section-title">Your Action Plan<br>Step by Step</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-step">Week 1 — Setup</div>
+                    <h3>Register on B2B Platforms</h3>
+                    <p>Create profiles on GetDistributors.com, IndiaMart, and TradeIndia. Upload your Lavish Plus product catalog with pricing, packaging details, and MOQ information.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-step">Week 2 — Outreach</div>
+                    <h3>LinkedIn & Email Campaigns</h3>
+                    <p>Identify 50+ Purchase Managers at target retail chains. Send personalized connection requests and follow up with a professional Lavish Plus Marketing product pitch.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-step">Week 3 — Applications</div>
+                    <h3>Vendor Registration with Retail Chains</h3>
+                    <p>Submit supplier applications to D-Mart, Reliance Retail, Spencer's, and quick commerce platforms like Blinkit and Zepto with your Lavish Plus brand portfolio.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-step">Week 4 — Data Mining</div>
+                    <h3>Build Your Prospect Database</h3>
+                    <p>Use Tofler and Zauba Corp to extract distributor company data. Cross-reference with state FMCG association directories to build a verified email list.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-step">Month 2 — Scale</div>
+                    <h3>Exhibitions & Field Visits</h3>
+                    <p>Register for upcoming trade expos. Begin regional field visits to wholesale markets. Build relationships with local distributor networks in target states.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="start">
+        <div class="container">
+            <div class="logo-big">Lavish Plus Marketing</div>
+            <h2>Ready to Scale Your<br>Distribution Network?</h2>
+            <p>Start with one strategy, track results, and expand. The FMCG market rewards persistence and smart outreach.</p>
+            <a href="#strategies" class="btn btn-primary">Begin Now</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="logo-footer">Lavish <em>Plus</em> Marketing</div>
+                <p>FMCG Distribution & Wholesale Network — India — 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe strategy cards
+        document.querySelectorAll('.strategy-card').forEach((card, i) => {
+            card.style.transition = `all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${i * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Observe table rows
+        document.querySelectorAll('.platform-table tbody tr').forEach((row, i) => {
+            row.style.transition = `all 0.5s ease ${i * 0.06}s`;
+            observer.observe(row);
+        });
+
+        // Observe product chips
+        document.querySelectorAll('.product-chip').forEach((chip, i) => {
+            chip.style.transition = `all 0.5s ease ${i * 0.08}s`;
+            observer.observe(chip);
+        });
+
+        // Observe timeline items
+        document.querySelectorAll('.timeline-item').forEach((item, i) => {
+            item.style.transition = `all 0.6s ease ${i * 0.15}s`;
+            observer.observe(item);
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
